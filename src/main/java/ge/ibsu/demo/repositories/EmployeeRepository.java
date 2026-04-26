@@ -1,4 +1,5 @@
 package ge.ibsu.demo.repositories;
+import ge.ibsu.demo.projections.EmployeeSummary;
 
 import ge.ibsu.demo.entities.Employee;
 import org.springframework.data.domain.Page;
@@ -34,6 +35,8 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
             nativeQuery = true
     )
     Page<Employee> searchEmployeesViaNative(@Param("searchText") String searchText, Pageable pageable);
+
+    List<EmployeeSummary> findAllProjectedBy();
 
     <T> T findByPhoneOrEmail(String phone, String email, Class<T> type);
 
